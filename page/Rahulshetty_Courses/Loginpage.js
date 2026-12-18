@@ -108,8 +108,8 @@ module.exports.Login = class Login extends Utility {
     async getOTP(newPage) {
         try {
             console.log('Get OTP');
-            await newPage.locator('iframe[name="ifmail"]').contentFrame().locator("(//td[@valign='top']//p)[3]").waitFor({ state: 'visible', timeout: 75000 });
-            const OTP = await newPage.locator('iframe[name="ifmail"]').contentFrame().locator("(//td[@valign='top']//p)[3]").innerText();  //...........Retreving and spliting the value
+            await newPage.locator('iframe[id="wm-mail-body"]').contentFrame().locator("(//td[@valign='top']//p)[3]").waitFor({ state: 'visible', timeout: 75000 });
+            const OTP = await newPage.locator('iframe[id="wm-mail-body"]').contentFrame().locator("(//td[@valign='top']//p)[3]").innerText();  //...........Retreving and spliting the value
             console.log(OTP);
             let splitOTP = OTP;
             const myArray = splitOTP.split("");

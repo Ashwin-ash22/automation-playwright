@@ -1,9 +1,13 @@
 import { test, expect } from '@playwright/test';
-import { Home } from '../../page/Rahulshetty/homepage';
-import { Login } from '../../page/Rahulshetty/Loginpage';
+import { Home } from '../../page/Rahulshetty_Courses/homepage';
+import { Login } from '../../page/Rahulshetty_Courses/Loginpage';
 import { Data } from '../../data/data.json';
 import { navigateToURL } from '../../page/utility/utilityfile'
-require('../../page/utility/utilityfile')
+// require('../../page/utility/utilityfile')
+
+test.beforeEach(async ({ page }) => {
+    await navigateToURL(page, "RahulShetty_LaunchSite", Data.URL.Courses)
+});
 
 test('Login in Home page', async ({ page }) => {
   await page.goto('https://courses.rahulshettyacademy.com/');
