@@ -2,11 +2,11 @@ import { test } from '@playwright/test';
 import { Home } from '../../page/rahul-shetty-courses/home-page';
 import { Login } from '../../page/rahul-shetty-courses/login-page';
 import { Data } from '../../data/data.json';
-import { navigateToURL } from '../../page/utility/utility-file'
+import { navigateToUrl } from '../../page/utility/utility-file'
 // require('../../page/utility/utility-file')
 
 test.beforeEach(async ({ page }) => {
-    await navigateToURL(page, "RahulShetty_LaunchSite", Data.URL.Courses)
+    await navigateToUrl(page, "RahulShetty_LaunchSite", Data.URL.Courses)
 });
 
 test('Login in Home page', async ({ page }) => {
@@ -25,11 +25,11 @@ test('Login in Home page (Page Object)', async ({ page }) => {
   await homepage.clickLoginButton();
   const loginpage = new Login(page);
   await loginpage.clickLoginLink();
-  await loginpage.clickLoginWithIDandPasswordLink();
+  await loginpage.clickLoginWithIdAndPasswordLink();
   await page.waitForTimeout(3000);
-  await loginpage.insertEmailID(Data.RahulShetty.Email);
+  await loginpage.insertEmailId(Data.RahulShetty.Email);
   await loginpage.insertPassword(Data.RahulShetty.Password);
-  // await loginpage.clickSigninButton();
+  // await loginpage.clickSignInButton();
   // await homepage.verifyProfileIcon();
 });
 
@@ -39,7 +39,7 @@ test('SignUp in Home page (Page Object) @ash', async ({ page, context }) => {
   const loginpage = new Login(page);
   await page.waitForTimeout(3000);
   await loginpage.insertName(Data.RahulShetty.Name);
-  await loginpage.createAccountUniquemailID(context);
+  await loginpage.createAccountWithUniqueEmail(context);
   await page.waitForTimeout(7000);
   await homepage.verifyProfileIcon();
 });
@@ -50,7 +50,7 @@ test('Validating the L1 Navigation @ash', async ({ page, context }) => {
   const loginpage = new Login(page);
   await page.waitForTimeout(3000);
   await loginpage.insertName(Data.RahulShetty.Name);
-  await loginpage.createAccountUniquemailID(context);
+  await loginpage.createAccountWithUniqueEmail(context);
   await homepage.verifyProfileIcon();
   await homepage.clickL1NavigationButton('Browse products');
   await homepage.verifyUrl(Data.URL.Browse_products, 'Browse products Page');
