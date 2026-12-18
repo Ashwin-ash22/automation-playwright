@@ -6,4 +6,6 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /log/
-/playwright-browserstack-sdk.config.temp.json
+/playwright-browserstack-sdk.config.temp.json/
+/browserstackSetupConfig.json
+/playwright-browserstack-sdk.config.js
