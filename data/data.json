@@ -1,23 +1,24 @@
-{"Data": {
-    "RahulShetty": {
-        "Name": "Zoro",
-        "Email": "zoro@yopmail.com",
-        "Password": "Zoro@22"
-    },
-    "URL":{
-        "BaseUrl": "/",
-        "YopMailURL": "https://yopmail.com/",
-        "My_dashboard": "/l/dashboard",
-        "Browse_products": "/l/products?sortKey=recommended&sortDirection=asc&page=1",
-        "Home": "https://rahulshettyacademy.com/",
-        "Courses": "https://courses.rahulshettyacademy.com/",
-        "Lifetime_Access": "https://rahulshettyacademy.com/all-access-subscription",
-        "Mentorship": "https://rahulshettyacademy.com/mentorship",
-        "Consulting": "https://rahulshettyacademy.com/consulting",
-        "URL_Messgae":{
-        "RahulShetty_LaunchSite": "(RahulShetty)",
-        "YopMail": "(Yopmail)"
+{
+    "data": {
+        "rahulShetty": {
+            "name": "Zoro",
+            "email": "zoro@yopmail.com",
+            "password": "Zoro@22"
+        },
+        "url": {
+            "baseUrl": "/",
+            "yopMailUrl": "https://yopmail.com/",
+            "myDashboard": "/l/dashboard",
+            "browseProducts": "/l/products?sortKey=recommended&sortDirection=asc&page=1",
+            "home": "https://rahulshettyacademy.com/",
+            "courses": "https://courses.rahulshettyacademy.com/",
+            "lifetimeAccess": "https://rahulshettyacademy.com/all-access-subscription",
+            "mentorship": "https://rahulshettyacademy.com/mentorship",
+            "consulting": "https://rahulshettyacademy.com/consulting",
+            "urlMessages": {
+                "rahulShettyLaunchSite": "(RahulShetty)",
+                "yopMail": "(Yopmail)"
+            }
         }
     }
- }
 }

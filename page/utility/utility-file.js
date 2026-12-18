@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-import { Data } from '../../data/data.json'
+import { data } from '../../data/data.json'
 module.exports.Utility = class Utility {
 
     async click(locator) {
@@ -50,5 +50,5 @@ export async function navigateToUrl(page, launchedSite, url) {
 }
 
 test.beforeEach(async ({ page }) => {
-    await navigateToUrl(page, "RahulShetty_LaunchSite", Data.URL.BaseUrl)
+    await navigateToUrl(page, "RahulShetty_LaunchSite", data.url.baseUrl)
 });

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { navigateToUrl } from '../utility/utility-file'
-import { Data } from '../../data/data.json'
+import { data } from '../../data/data.json'
 import { Yopmail } from '../utility/yopmail'
 import { Utility } from '../utility/utility-file'
 module.exports.Login = class Login extends Utility {
@@ -148,7 +148,7 @@ module.exports.Login = class Login extends Utility {
         await this.clickSendCodeButton();
         const newPage = await context.newPage();
         const yopmailpage = new Yopmail(newPage);
-        await navigateToUrl(newPage, Data.URL.URL_Messgae.YopMail, Data.URL.YopMailURL);
+        await navigateToUrl(newPage, data.url.urlMessages.yopMail, data.url.yopMailUrl);
         await yopmailpage.insertEmailInYopmail(uniqueEmail);
         await yopmailpage.clickOpenInboxButton();
         await this.getOtp(newPage);
