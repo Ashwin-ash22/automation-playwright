@@ -1,10 +1,10 @@
 import { test, expect } from '@playwright/test';
-module.exports.Utlity = class Utlity {
+module.exports.Yopmail = class Yopmail {
     constructor(newPage) {
         this.newPage = newPage;
-        this.typethemail = newPage.getByPlaceholder('Enter your inbox here');
-        this.checkinboxbutton = newPage.locator("//button[@class='md']");
-        this.refresh = newPage.locator("//button[@id='refresh'");
+        this.typethemail = newPage.locator("//input[@id='yp-name']");
+        this.openinboxbutton = newPage.locator("//button[@class='yp-primary']");
+        this.refresh = newPage.locator("//button[@id='refresh']");
         this.otp = newPage.locator('iframe[name="ifmail"]').contentFrame().locator("(//td[@valign='top']//p)[3]");
     }
 
@@ -13,9 +13,9 @@ module.exports.Utlity = class Utlity {
         await this.typethemail.fill(Mail);
     }
 
-    async clickCheckInBoxButton() {
-        console.log('Click Login Link');
-        await this.checkinboxbutton.click();
+    async clickOpenInBoxButton() {
+        console.log('Click Open Inbox Button');
+        await this.openinboxbutton.click();
         let maxAttempts = 3; // prevent infinite loops
         let attempts = 0;
         while (attempts <= maxAttempts) {

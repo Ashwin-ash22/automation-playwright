@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { navigateToURL } from '../../page/utility/utilityfile'
 import { Data } from '../../data/data.json'
-import { Utlity } from '../utility/yomail'
+import { Yopmail } from '../utility/yomail'
 import { Utility } from '../utility/utilityfile'
 module.exports.Login = class Login extends Utility {
     constructor(page) {
@@ -150,14 +150,15 @@ module.exports.Login = class Login extends Utility {
         console.log("Insert Email id");
         // Generate a unique email ID
         const uniqueEmail = generateUniqueEmail();
+        console.log(`Generated unique email: ${uniqueEmail}`);
         // Use the unique email ID in the fill method
         await this.insertEmailID(uniqueEmail);
         await this.clickSendCodeButton();
         const newPage = await context.newPage();
-        const yopmailpage = new Utlity(newPage);
+        const yopmailpage = new Yopmail(newPage);
         await navigateToURL(newPage, Data.URL.URL_Messgae.YopMail, Data.URL.YopMailURL);
         await yopmailpage.insertEmailInYopmail(uniqueEmail);
-        await yopmailpage.clickCheckInBoxButton();
+        await yopmailpage.clickOpenInBoxButton();
         await this.getOTP(newPage);
         await yopmailpage.closeYomailPage();
         await this.insertOTP();

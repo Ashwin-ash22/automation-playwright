@@ -4,8 +4,10 @@
   "main": "index.js",
   "scripts": {
     "test": "npx playwright test --grep=@ash --config=playwright.config.js",
+    "codegen": "npx playwright codegen",
     "postinstall": "npm update browserstack-node-sdk",
-    "test-browserstack": "npx browserstack-node-sdk playwright test --grep=@ash --config=playwright.config.js"
+    "test-browserstack": "npx browserstack-node-sdk playwright test --grep=@ash --config=playwright.config.js",
+    "show-trace": "npx playwright show-trace Downloads/trace.zip"
   },
   "keywords": [],
   "author": "",
