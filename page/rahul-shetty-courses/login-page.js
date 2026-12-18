@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
-import { navigateToURL } from '../../page/utility/utilityfile'
+import { navigateToURL } from '../utility/utility-file'
 import { Data } from '../../data/data.json'
-import { Yopmail } from '../utility/yomail'
-import { Utility } from '../utility/utilityfile'
+import { Yopmail } from '../utility/yopmail'
+import { Utility } from '../utility/utility-file'
 module.exports.Login = class Login extends Utility {
     constructor(page) {
         super(page);

@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
-import { Home } from '../../page/Rahulshetty/homepage';
-import { Login } from '../../page/Rahulshetty/Loginpage';
+import { Home } from '../../page/rahul-shetty-courses/home-page';
+import { Login } from '../../page/rahul-shetty-courses/login-page';
 import { Data } from '../../data/data.json';
-require('../../page/utility/utilityfile');
+require('../../page/utility/utility-file');
 
 test('API GET LogRequest', async ({ page, request }) => {
   const homepage = new Home(page);

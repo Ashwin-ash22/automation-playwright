@@ -1,9 +1,9 @@
 import { test } from '@playwright/test';
-import { Home } from '../../page/Rahulshetty/homepage';
-import { Login } from '../../page/Rahulshetty/Loginpage';
+import { Home } from '../../page/rahul-shetty-courses/home-page';
+import { Login } from '../../page/rahul-shetty-courses/login-page';
 import { Data } from '../../data/data.json';
-import { navigateToURL } from '../../page/utility/utilityfile'
-// require('../../page/utility/utilityfile')
+import { navigateToURL } from '../../page/utility/utility-file'
+// require('../../page/utility/utility-file')
 
 test.beforeEach(async ({ page }) => {
     await navigateToURL(page, "RahulShetty_LaunchSite", Data.URL.Courses)

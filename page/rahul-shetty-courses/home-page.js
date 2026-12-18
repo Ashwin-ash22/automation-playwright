@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { Utility } from '../utility/utilityfile'
+import { Utility } from '../utility/utility-file'
 module.exports.Home = class Home extends Utility {
     constructor(page) {
         super(page);
