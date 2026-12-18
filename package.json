@@ -14,7 +14,7 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
-    "@playwright/test": "^1.52.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.15.18",
     "browserstack-node-sdk": "^1.68.2"
   }

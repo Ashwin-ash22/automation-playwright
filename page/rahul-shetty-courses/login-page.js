@@ -1,84 +1,77 @@
 import { test, expect } from '@playwright/test';
-import { navigateToURL } from '../../page/utility/utilityfile'
-import { Data } from '../../data/data.json'
-import { Yopmail } from '../utility/yomail'
-import { Utility } from '../utility/utilityfile'
+import { navigateToUrl } from '../utility/utility-file'
+import { data } from '../../data/data.json'
+import { Yopmail } from '../utility/yopmail'
+import { Utility } from '../utility/utility-file'
 module.exports.Login = class Login extends Utility {
     constructor(page) {
         super(page);
         this.page = page;
-        this.loginlink = page.getByRole("link", { name: "Log in" });
-        this.loginwithidpwd = page.getByRole("link", { name: "log in with a password" });
-        this.emailaddress = page.getByRole("textbox", { name: "Email" });
+        this.loginLink = page.getByRole("link", { name: "Log in" });
+        this.loginWithIdAndPasswordLink = page.getByRole("link", { name: "log in with a password" });
+        this.emailAddress = page.getByRole("textbox", { name: "Email" });
         this.password = page.locator("//input[@id='password']");
-        this.signbutton = page.locator("//input[@value='Log in']");
+        this.signInButton = page.locator("//input[@value='Log in']");
         this.name = page.locator("//input[@id='name']");
-        this.sendcodebutton = page.getByTestId("btn-signup");
-        // this.otpbox = (index) => page.locator(`(//div[@class='GUJjR'])[${index}]`);
-        this.otpbox = (index) => page.getByTestId(`otp-input-${index}`);
-        this.otpbox1 = page.getByTestId('otp-input-0');
-        this.otpbox2 = page.getByTestId('otp-input-1');
-        this.otpbox3 = page.getByTestId('otp-input-2');
-        this.otpbox4 = page.getByTestId('otp-input-3');
-        this.otpbox5 = page.getByTestId('otp-input-4');
-        this.otpbox6 = page.getByTestId('otp-input-5');
-        this.verifybutton = page.locator("//span[text()='Verify']")
+        this.sendCodeButton = page.getByTestId("btn-signup");
+        this.otpBox = (index) => page.getByTestId(`otp-input-${index}`);
+        this.verifyButton = page.locator("//span[text()='Verify']")
     }
 
     async clickLoginLink() {
         try {
             console.log('Click Login Link');
-            await this.click(this.loginlink);
+            await this.click(this.loginLink);
         } catch (error) {
             console.error('An error occurred', error);
             throw new Error('Failed to Click Login Link');
         }
     }
 
-    async clickLoginWithIDandPasswordLink() {
+    async clickLoginWithIdAndPasswordLink() {
         try {
             console.log('Click Login With ID and Password Link');
-            await this.click(this.loginwithidpwd);
+            await this.click(this.loginWithIdAndPasswordLink);
         } catch (error) {
             console.error('An error occurred', error);
             throw new Error('Failed to Click Login With ID and Password Link');
         }
     }
 
-    async insertEmailID(Email) {
+    async insertEmailId(email) {
         try {
             console.log('Insert Email ID');
-            await this.fill(this.emailaddress, Email)
+            await this.fill(this.emailAddress, email)
         } catch (error) {
             console.error('An error occurred', error);
             throw new Error('Failed to Insert Email ID');
         }
     }
 
-    async insertPassword(Password) {
+    async insertPassword(password) {
         try {
             console.log('Insert Password');
-            await this.fill(this.password, Password)
+            await this.fill(this.password, password)
         } catch (error) {
             console.error('An error occurred', error);
             throw new Error('Failed to Insert Password');
         }
     }
 
-    async clickSigninButton() {
+    async clickSignInButton() {
         try {
             console.log('Click Signin Button');
-            await this.click(this.signbutton);
+            await this.click(this.signInButton);
         } catch (error) {
             console.error('An error occurred', error);
             throw new Error('Failed to Click Signin Button');
         }
     }
 
-    async insertName(Name) {
+    async insertName(name) {
         try {
             console.log('Insert Name');
-            await this.fill(this.name, Name)
+            await this.fill(this.name, name)
         } catch (error) {
             console.error('An error occurred', error);
             throw new Error('Failed to Insert Name');
@@ -88,7 +81,7 @@ module.exports.Login = class Login extends Utility {
     async clickSendCodeButton() {
         try {
             console.log('Click Send Code Button');
-            await this.click(this.sendcodebutton);
+            await this.click(this.sendCodeButton);
         } catch (error) {
             console.error('An error occurred', error);
             throw new Error('Failed to Click Send Code Button');
@@ -98,49 +91,48 @@ module.exports.Login = class Login extends Utility {
     async clickVerifyButton() {
         try {
             console.log('Click Verify Button');
-            await this.click(this.verifybutton);
+            await this.click(this.verifyButton);
         } catch (error) {
             console.error('An error occurred', error);
             throw new Error('Failed to Click Verify Button');
         }
     }
 
-    async getOTP(newPage) {
+    async getOtp(newPage) {
         try {
             console.log('Get OTP');
-            await newPage.locator('iframe[name="ifmail"]').contentFrame().locator("(//td[@valign='top']//p)[3]").waitFor({ state: 'visible', timeout: 75000 });
-            const OTP = await newPage.locator('iframe[name="ifmail"]').contentFrame().locator("(//td[@valign='top']//p)[3]").innerText();  //...........Retreving and spliting the value
-            console.log(OTP);
-            let splitOTP = OTP;
-            const myArray = splitOTP.split("");
-            this.Digit1 = myArray[0];
-            this.Digit2 = myArray[1];
-            this.Digit3 = myArray[2];
-            this.Digit4 = myArray[3];
-            this.Digit5 = myArray[4];
-            this.Digit6 = myArray[5];
+            await newPage.locator('iframe[id="wm-mail-body"]').contentFrame().locator("(//td[@valign='top']//p)[3]").waitFor({ state: 'visible', timeout: 75000 });
+            const otp = await newPage.locator('iframe[id="wm-mail-body"]').contentFrame().locator("(//td[@valign='top']//p)[3]").innerText();
+            console.log(otp);
+            const otpDigits = otp.split("");
+            this.digit1 = otpDigits[0];
+            this.digit2 = otpDigits[1];
+            this.digit3 = otpDigits[2];
+            this.digit4 = otpDigits[3];
+            this.digit5 = otpDigits[4];
+            this.digit6 = otpDigits[5];
         } catch (error) {
             console.error('An error occurred', error);
             throw new Error('Failed to Get OTP');
         }
     }
 
-    async insertOTP() {
+    async insertOtp() {
         try {
             console.log('Insert OTP');
-            await this.fill(this.otpbox(0), this.Digit1)
-            await this.fill(this.otpbox(1), this.Digit2)
-            await this.fill(this.otpbox(2), this.Digit3)
-            await this.fill(this.otpbox(3), this.Digit4)
-            await this.fill(this.otpbox(4), this.Digit5)
-            await this.fill(this.otpbox(5), this.Digit6)
+            await this.fill(this.otpBox(0), this.digit1)
+            await this.fill(this.otpBox(1), this.digit2)
+            await this.fill(this.otpBox(2), this.digit3)
+            await this.fill(this.otpBox(3), this.digit4)
+            await this.fill(this.otpBox(4), this.digit5)
+            await this.fill(this.otpBox(5), this.digit6)
         } catch (error) {
             console.error('An error occurred', error);
             throw new Error('Failed to Insert OTP');
         }
     }
 
-    async createAccountUniquemailID(context) {
+    async createAccountWithUniqueEmail(context) {
         // Standalone function to generate a unique email ID
         function generateUniqueEmail() {
             const timestamp = Date.now();
@@ -152,16 +144,16 @@ module.exports.Login = class Login extends Utility {
         const uniqueEmail = generateUniqueEmail();
         console.log(`Generated unique email: ${uniqueEmail}`);
         // Use the unique email ID in the fill method
-        await this.insertEmailID(uniqueEmail);
+        await this.insertEmailId(uniqueEmail);
         await this.clickSendCodeButton();
         const newPage = await context.newPage();
         const yopmailpage = new Yopmail(newPage);
-        await navigateToURL(newPage, Data.URL.URL_Messgae.YopMail, Data.URL.YopMailURL);
+        await navigateToUrl(newPage, data.url.urlMessages.yopMail, data.url.yopMailUrl);
         await yopmailpage.insertEmailInYopmail(uniqueEmail);
-        await yopmailpage.clickOpenInBoxButton();
-        await this.getOTP(newPage);
-        await yopmailpage.closeYomailPage();
-        await this.insertOTP();
+        await yopmailpage.clickOpenInboxButton();
+        await this.getOtp(newPage);
+        await yopmailpage.closeYopmailPage();
+        await this.insertOtp();
         await this.clickVerifyButton();
     }
 };

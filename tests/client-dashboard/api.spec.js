@@ -1,19 +1,19 @@
 import { test, expect } from '@playwright/test';
-import { Home } from '../../page/Rahulshetty/homepage';
-import { Login } from '../../page/Rahulshetty/Loginpage';
-import { Data } from '../../data/data.json';
-require('../../page/utility/utilityfile');
+import { Home } from '../../page/client-dashboard/home-page';
+import { Login } from '../../page/rahul-shetty-courses/login-page';
+import { data } from '../../data/data.json';
+require('../../page/utility/utility-file');
 
 test('API GET LogRequest', async ({ page, request }) => {
   const homepage = new Home(page);
   await homepage.clickLoginButton();
   const loginpage = new Login(page);
   await loginpage.clickLoginLink();
-  await loginpage.clickLoginWithIDandPasswordLink();
+  await loginpage.clickLoginWithIdAndPasswordLink();
   await page.waitForTimeout(3000);
-  await loginpage.insertEmailID(Data.RahulShetty.Email);
-  await loginpage.insertPassword(Data.RahulShetty.Password);
-  await loginpage.clickSigninButton();
+  await loginpage.insertEmailId(data.rahulShetty.email);
+  await loginpage.insertPassword(data.rahulShetty.password);
+  await loginpage.clickSignInButton();
   await page.waitForTimeout(19000);
   const responce = await request.get('https://sso.teachable.com/secure/9521/identity/login/finalize');
   expect(responce.status()).toBe(200);

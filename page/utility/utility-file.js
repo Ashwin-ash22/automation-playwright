@@ -1,5 +1,5 @@
 const { test, expect } = require('@playwright/test');
-import { Data } from '../../data/data.json'
+import { data } from '../../data/data.json'
 module.exports.Utility = class Utility {
 
     async click(locator) {
@@ -22,27 +22,27 @@ module.exports.Utility = class Utility {
         return this.page.url();
     }
 
-    async verifyUrl(PageUrl, PageName) {
+    async verifyUrl(pageUrl, pageName) {
         try {
-            console.log("verifying" + PageName + " url");
+            console.log("verifying" + pageName + " url");
             await this.page.waitForLoadState('networkidle');
-            const urlPattern = new RegExp(PageUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+            const urlPattern = new RegExp(pageUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
             await this.page.waitForURL(urlPattern, { timeout: 30000 });
             const currentUrl = await this.getCurrentUrl();
-            expect(currentUrl).toContain(PageUrl);
+            expect(currentUrl).toContain(pageUrl);
             console.log(currentUrl);
         } catch (error) {
             console.error('An error occurred: ', error);
-            throw new Error('Failed to verifying' + PageName + 'url '); // This will fail the test case 
+            throw new Error('Failed to verifying' + pageName + 'url '); // This will fail the test case
         }
     }
 };
 
-export async function navigateToURL(page, Lanched_site, URL) {
+export async function navigateToUrl(page, launchedSite, url) {
     try {
-        console.log('Navigate to URL ' + Lanched_site);
+        console.log('Navigate to URL ' + launchedSite);
         page.once('load', () => { console.log('page fully loaded'); })
-        await page.goto(URL);
+        await page.goto(url);
     } catch (error) {
         console.error('An error occurred: ', error);
         throw new Error(' Failed to launch site/landing'); // This will fail the test case
@@ -50,5 +50,5 @@ export async function navigateToURL(page, Lanched_site, URL) {
 }
 
 test.beforeEach(async ({ page }) => {
-    await navigateToURL(page, "RahulShetty_LaunchSite", Data.URL.BaseUrl)
+    await navigateToUrl(page, "RahulShetty_LaunchSite", data.url.baseUrl)
 });
