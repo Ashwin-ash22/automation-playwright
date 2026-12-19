@@ -8,6 +8,18 @@ permissions:
 on:
   workflow_dispatch:
     inputs:
+      branch:
+        description: 'Branch to test'
+        required: true
+        default: 'main'
+        type: choice
+        options:
+          - main
+          - API
+          - Header_Navigation
+          - Practice_App_Client_Dashboard
+          - Time_stamp
+          - browserstack
       test_url:
         description: 'Test URL (from config file)'
         required: true
@@ -27,6 +39,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
 
       - uses: actions/setup-node@v4
         with:
