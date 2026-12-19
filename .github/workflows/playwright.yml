@@ -8,6 +8,18 @@ permissions:
 on:
   workflow_dispatch:
     inputs:
+      branch:
+        description: 'Branch to test'
+        required: true
+        default: 'main'
+        type: choice
+        options:
+          - main
+          - API
+          - Header_Navigation
+          - Practice_App_Client_Dashboard
+          - Time_stamp
+          - browserstack
       test_url:
         description: 'Test URL (from config file)'
         required: true
@@ -27,6 +39,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
 
       - uses: actions/setup-node@v4
         with:
@@ -53,20 +67,16 @@ jobs:
           retention-days: 30
 
       - name: Upload HTML report for GitHub Pages
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+        if: ${{ !cancelled() }}
         uses: actions/upload-pages-artifact@v3
         with:
           path: playwright-report
 
       - name: Deploy to GitHub Pages
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+        if: ${{ !cancelled() }}
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: Add summary with report link (main/master)
-        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+      - name: Add summary with report link
+        if: ${{ !cancelled() }}
         run: echo "🔗 [View Playwright HTML Report](${{ steps.deployment.outputs.page_url }})" >> $GITHUB_STEP_SUMMARY
-
-      - name: Add summary for feature branches
-        if: github.ref != 'refs/heads/main' && github.ref != 'refs/heads/master'
-        run: echo "✅ Playwright tests completed successfully! Report available in Artifacts." >> $GITHUB_STEP_SUMMARY  
