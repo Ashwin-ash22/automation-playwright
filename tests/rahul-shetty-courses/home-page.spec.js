@@ -20,7 +20,7 @@ test('Login in Home page', async ({ page }) => {
   await page.locator("//input[@value='Log in']").click();
 });
 
-test('Login in Home page (Page Object)', async ({ page }) => {
+test('Login in Home page (Page Object) @ash', async ({ page }) => {
   const homepage = new Home(page);
   await homepage.clickLoginButton();
   const loginpage = new Login(page);
@@ -29,8 +29,8 @@ test('Login in Home page (Page Object)', async ({ page }) => {
   await page.waitForTimeout(3000);
   await loginpage.insertEmailId(data.rahulShetty.email);
   await loginpage.insertPassword(data.rahulShetty.password);
-  // await loginpage.clickSignInButton();
-  // await homepage.verifyProfileIcon();
+  await loginpage.clickSignInButton();
+  await homepage.verifyProfileIcon();
 });
 
 test('SignUp in Home page (Page Object) @ash', async ({ page, context }) => {
@@ -44,7 +44,7 @@ test('SignUp in Home page (Page Object) @ash', async ({ page, context }) => {
   await homepage.verifyProfileIcon();
 });
 
-test('Validating the L1 Navigation @ash', async ({ page, context }) => {
+test('Validating the L1 Navigation', async ({ page, context }) => {
   const homepage = new Home(page);
   await homepage.clickLoginButton();
   const loginpage = new Login(page);
@@ -58,8 +58,8 @@ test('Validating the L1 Navigation @ash', async ({ page, context }) => {
   await homepage.clickL1NavigationButton('Home');
   await homepage.verifyUrl(data.url.home, 'Home Page');
   await page.goBack(); 
-  await homepage.clickL1NavigationButton('Lifetime Access');
-  await homepage.verifyUrl(data.url.lifetimeAccess, ' Lifetime Access Page');
+  await homepage.clickL1NavigationButton('All Access');
+  await homepage.verifyUrl(data.url.allAccess, 'All Access Page');
   await page.goBack(); 
   await homepage.clickL1NavigationButton('Mentorship');
   await homepage.verifyUrl(data.url.mentorship, 'Mentorship Page');

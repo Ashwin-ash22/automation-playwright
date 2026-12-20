@@ -18,6 +18,14 @@ module.exports.Utility = class Utility {
         await expect(locator).toBeVisible();
     }
 
+    async checkRadioBtn(locator) {
+        await locator.check();
+    }
+
+    async selectDropDown(locator, value) {
+        await locator.selectOption(value);
+    }
+
     async getCurrentUrl() {
         return this.page.url();
     }
@@ -25,9 +33,9 @@ module.exports.Utility = class Utility {
     async verifyUrl(pageUrl, pageName) {
         try {
             console.log("verifying" + pageName + " url");
-            await this.page.waitForLoadState('networkidle');
-            const urlPattern = new RegExp(pageUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-            await this.page.waitForURL(urlPattern, { timeout: 30000 });
+            // await this.page.waitForLoadState('networkidle');
+            // const urlPattern = new RegExp(pageUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+            // await this.page.waitForURL(urlPattern, { timeout: 30000 });
             const currentUrl = await this.getCurrentUrl();
             expect(currentUrl).toContain(pageUrl);
             console.log(currentUrl);
@@ -35,6 +43,10 @@ module.exports.Utility = class Utility {
             console.error('An error occurred: ', error);
             throw new Error('Failed to verifying' + pageName + 'url '); // This will fail the test case
         }
+    }
+
+     async launchUrl(launchUrl) {
+        await this.page.goto(launchUrl);
     }
 };
 

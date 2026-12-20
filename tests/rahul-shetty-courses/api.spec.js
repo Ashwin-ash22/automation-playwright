@@ -2,9 +2,14 @@ import { test, expect } from '@playwright/test';
 import { Home } from '../../page/rahul-shetty-courses/home-page';
 import { Login } from '../../page/rahul-shetty-courses/login-page';
 import { data } from '../../data/data.json';
-require('../../page/utility/utility-file');
+import { navigateToUrl } from '../../page/utility/utility-file'
+// require('../../page/utility/utility-file');
 
-test('API GET LogRequest', async ({ page, request }) => {
+test.beforeEach(async ({ page }) => {
+    await navigateToUrl(page, "RahulShetty_LaunchSite", data.url.courses)
+});
+
+test('API GET LogRequest @api', async ({ page, request }) => {
   const homepage = new Home(page);
   await homepage.clickLoginButton();
   const loginpage = new Login(page);
