@@ -6,7 +6,7 @@ import { PracticeApps } from '../../page/rahul-shetty-academy/practice-apps-page
 import { data } from '../../data/data.json';  
 require('../../page/utility/utility-file')
 
-test.only('Login to Home page @login', async ({ page, context }) => {
+test.only('Login to Home page @ash', async ({ page, context }) => {
   const rahulshettypage = new RahulShetty(page);
   await rahulshettypage.clickL1NavigationButton('Practice Apps');
   await rahulshettypage.verifyUrl(data.url.practiceApps, 'Practice Apps Page');
