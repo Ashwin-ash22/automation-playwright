@@ -37,7 +37,7 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      timeout: 360 * 1000,
+      timeout: 660 * 100,
       use: { ...devices['Desktop Chrome'],
         headless: true,
         screenshot: "on",
